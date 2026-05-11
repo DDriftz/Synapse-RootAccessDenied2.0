@@ -126,8 +126,16 @@
                     </div>
                 </div>
                 <div>
-                    <label class="block text-cyan-500 font-bold mb-2" data-i18n="known_phobia">KNOWN PHOBIA (MANUAL INPUT)</label>
-                    <input type="text" id="input-phobia" class="w-full bg-gray-950 border border-green-800 p-3 text-green-400 focus:outline-none" placeholder="e.g. darkness, blood...">
+                    <label class="block text-cyan-500 font-bold mb-2" data-i18n="known_phobia">KNOWN PHOBIA</label>
+                    <select id="input-phobia" class="w-full bg-gray-950 border border-green-800 p-3 text-green-400 focus:outline-none focus:border-green-400 cursor-pointer">
+                        <option value="darkness">Nyctophobia (Darkness)</option>
+                        <option value="blood">Hemophobia (Blood)</option>
+                        <option value="isolation">Monophobia (Isolation)</option>
+                        <option value="machinery">Mechanophobia (Machinery)</option>
+                        <option value="silence">Sedatephobia (Silence)</option>
+                        <option value="random">Classified (Random)</option>
+                    </select>
+                    <div id="phobia-desc" class="text-xs text-gray-500 mt-2 italic border-l-2 border-gray-700 pl-2"></div>
                 </div>
                 <div>
                     <label class="block text-cyan-500 font-bold mb-2" data-i18n="select_difficulty">SELECT DIFFICULTY:</label>
@@ -299,7 +307,7 @@
                 </div>
 
                 <!-- Command Input Row -->
-                <div class="absolute bottom-0 left-0 w-full bg-gray-950 border-t border-green-900 p-2 flex items-center gap-1 overflow-x-auto whitespace-nowrap scrollbar-hide z-30">
+                <div class="absolute bottom-0 left-0 w-full bg-gray-950 border-t border-green-900 p-2 flex items-center gap-1 md:gap-2 overflow-x-auto whitespace-nowrap scrollbar-hide z-30">
                     <span class="text-xl text-green-500 font-bold pl-1">></span>
                     <input type="text" id="command-input" class="flex-1 bg-transparent border-none text-green-400 font-terminal text-xl focus:outline-none px-2 placeholder-green-900 min-w-[140px]" placeholder="Enter command..." autocomplete="off">
                     
@@ -317,7 +325,7 @@
     <!-- REUSABLE GENERIC MODALS -->
     <!-- Database Modal -->
     <div id="modal-database" class="hidden fixed inset-0 bg-black/95 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
-        <div class="bg-gray-950 border-2 border-cyan-800 max-w-3xl w-full max-h-[85vh] flex flex-col">
+        <div class="bg-black border-2 border-cyan-800 max-w-3xl w-full max-h-[85vh] flex flex-col">
             <div class="p-4 border-b border-cyan-900 flex justify-between items-center bg-cyan-950/30">
                 <h3 class="text-xl md:text-2xl text-cyan-400 font-bold tracking-widest font-terminal" data-i18n="database_title">PERSONNEL DATABASE</h3>
                 <button onclick="UI.toggleGenericModal('modal-database')" class="text-cyan-600 hover:text-cyan-300 text-3xl leading-none">&times;</button>
@@ -328,7 +336,7 @@
 
     <!-- Settings Modal -->
     <div id="modal-settings" class="hidden fixed inset-0 bg-black/95 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
-        <div class="bg-gray-950 border-2 border-gray-600 max-w-md w-full flex flex-col">
+        <div class="bg-black border-2 border-gray-600 max-w-md w-full flex flex-col">
             <div class="p-4 border-b border-gray-800 flex justify-between items-center bg-gray-900/50">
                 <h3 class="text-xl text-gray-300 font-bold tracking-widest font-terminal" data-i18n="settings_title">SETTINGS</h3>
                 <button onclick="UI.toggleGenericModal('modal-settings')" class="text-gray-500 hover:text-white text-3xl leading-none">&times;</button>
@@ -352,18 +360,18 @@
         </div>
     </div>
 
-    <!-- Generic Information Modal Shells (Objectives/Journal/Achievements/Understand) -->
+    <!-- Generic Information Modal Shells -->
     <div id="modal-objectives" class="hidden fixed inset-0 bg-black/95 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
-        <div class="bg-gray-950 border-2 border-cyan-800 max-w-md w-full"><div class="p-4 border-b border-cyan-900 flex justify-between"><h3 class="text-cyan-400 font-bold" data-i18n="objectives_title">OBJECTIVES</h3><button onclick="UI.toggleGenericModal('modal-objectives')" class="text-cyan-600">&times;</button></div><div class="p-6 text-sm font-mono text-cyan-200">1. Survive.<br>2. Establish Root Access.</div></div>
+        <div class="bg-black border-2 border-cyan-800 max-w-md w-full"><div class="p-4 border-b border-cyan-900 flex justify-between"><h3 class="text-cyan-400 font-bold" data-i18n="objectives_title">OBJECTIVES</h3><button onclick="UI.toggleGenericModal('modal-objectives')" class="text-cyan-600">&times;</button></div><div class="p-6 text-sm font-mono text-cyan-200">1. Survive.<br>2. Establish Root Access.</div></div>
     </div>
     <div id="modal-journal" class="hidden fixed inset-0 bg-black/95 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
-        <div class="bg-gray-950 border-2 border-yellow-800 max-w-md w-full"><div class="p-4 border-b border-yellow-900 flex justify-between"><h3 class="text-yellow-400 font-bold" data-i18n="journal_title">JOURNAL</h3><button onclick="UI.toggleGenericModal('modal-journal')" class="text-yellow-600">&times;</button></div><div class="p-6 text-sm font-mono text-yellow-200 italic">"The logs are corrupted."</div></div>
+        <div class="bg-black border-2 border-yellow-800 max-w-md w-full"><div class="p-4 border-b border-yellow-900 flex justify-between"><h3 class="text-yellow-400 font-bold" data-i18n="journal_title">JOURNAL</h3><button onclick="UI.toggleGenericModal('modal-journal')" class="text-yellow-600">&times;</button></div><div class="p-6 text-sm font-mono text-yellow-200 italic">"The logs are corrupted."</div></div>
     </div>
     <div id="modal-achievements" class="hidden fixed inset-0 bg-black/95 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
-        <div class="bg-gray-950 border-2 border-purple-800 max-w-md w-full"><div class="p-4 border-b border-purple-900 flex justify-between"><h3 class="text-purple-400 font-bold" data-i18n="achievements_title">ACHIEVEMENTS</h3><button onclick="UI.toggleGenericModal('modal-achievements')" class="text-purple-600">&times;</button></div><div class="p-6 text-sm font-mono text-purple-200 opacity-50">[Locked] First Blood</div></div>
+        <div class="bg-black border-2 border-purple-800 max-w-md w-full"><div class="p-4 border-b border-purple-900 flex justify-between"><h3 class="text-purple-400 font-bold" data-i18n="achievements_title">ACHIEVEMENTS</h3><button onclick="UI.toggleGenericModal('modal-achievements')" class="text-purple-600">&times;</button></div><div class="p-6 text-sm font-mono text-purple-200 opacity-50">[Locked] First Blood</div></div>
     </div>
     <div id="modal-understand" class="hidden fixed inset-0 bg-black/95 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
-        <div class="bg-gray-950 border-2 border-blue-800 max-w-lg w-full"><div class="p-4 border-b border-blue-900 flex justify-between"><h3 class="text-blue-400 font-bold" data-i18n="understand_game">UNDERSTAND THE GAME</h3><button onclick="UI.toggleGenericModal('modal-understand')" class="text-blue-600">&times;</button></div><div class="p-6 text-sm font-mono text-blue-200 leading-relaxed">SYNAPSE is a text-based horror adventure. Use the input bar to look, interact, and survive. The Gemini AI actively responds to unrecognized actions and provides contextual hallucinations when you click ✨ SENSE. Drag items to Quick Slots 1-6 to use them rapidly. Use ✨ COMM to talk to SYNAPSE and ✨ RECALL to recover suppressed memories.</div></div>
+        <div class="bg-black border-2 border-blue-800 max-w-lg w-full"><div class="p-4 border-b border-blue-900 flex justify-between"><h3 class="text-blue-400 font-bold" data-i18n="understand_game">UNDERSTAND THE GAME</h3><button onclick="UI.toggleGenericModal('modal-understand')" class="text-blue-600">&times;</button></div><div class="p-6 text-sm font-mono text-blue-200 leading-relaxed">SYNAPSE is a text-based horror adventure. Use the input bar to look, interact, and survive. The Gemini AI actively responds to unrecognized actions and provides contextual hallucinations when you click ✨ SENSE. Drag items to Quick Slots 1-6 to use them rapidly. Use ✨ COMM to talk to SYNAPSE and ✨ RECALL to recover suppressed memories.</div></div>
     </div>
 
     <script>
@@ -397,20 +405,36 @@
             en: {
                 subtitle: "[ AI HORROR ADVENTURE ]", new_game: "> NEW GAME", load_game: "> LOAD GAME", settings_btn: "> SETTINGS", understand_game: "> UNDERSTAND THE GAME",
                 setup_title: "Subject Configuration", subject_name: "SUBJECT DESIGNATION", enter_name_placeholder: "Enter your name",
-                psych_profile: "PSYCHOLOGICAL PROFILE (TYPE ID)", view_list: "VIEW LIST", known_phobia: "KNOWN PHOBIA (MANUAL INPUT)", 
+                psych_profile: "PSYCHOLOGICAL PROFILE (TYPE ID)", view_list: "VIEW LIST", known_phobia: "KNOWN PHOBIA", 
                 select_difficulty: "SELECT DIFFICULTY:", beginner: "BEGINNER", easy: "EASY", normal: "NORMAL", hard: "HARD", nightmare: "NIGHTMARE",
                 go_back_btn: "GO BACK", begin: "BEGIN", begin_sequence: "BEGIN SEQUENCE", execute: "EXEC",
                 stats_title: "STATS", health: "HEALTH", sanity: "SANITY", stamina: "STAMINA", awareness: "AWARENESS", fear: "FEAR", stress: "STRESS", tone: "TONE", turn: "TURN", level: "LEVEL", xp: "XP",
-                inventory_title: "INVENTORY", map_title: "MAP & NAVIGATION", objectives_title: "OBJECTIVES", journal_title: "JOURNAL", achievements_title: "ACHIEVEMENTS", settings_title: "SETTINGS", database_title: "PERSONNEL DATABASE"
+                inventory_title: "INVENTORY", map_title: "MAP & NAVIGATION", objectives_title: "OBJECTIVES", journal_title: "JOURNAL", achievements_title: "ACHIEVEMENTS", settings_title: "SETTINGS", database_title: "PERSONNEL DATABASE",
+                
+                // Phobia Descriptions
+                phobia_desc_darkness: "Effect: Sanity drains faster in unlit areas.",
+                phobia_desc_blood: "Effect: Physical damage causes massive Stress spikes.",
+                phobia_desc_isolation: "Effect: Extended periods alone rapidly increase Fear.",
+                phobia_desc_machinery: "Effect: Interacting with technology damages Sanity.",
+                phobia_desc_silence: "Effect: Quiet rooms slowly degrade your Awareness.",
+                phobia_desc_random: "Effect: Unknown. System will assign upon entry."
             },
             sv: {
                 subtitle: "[ AI SKRÄCKÄVENTYR ]", new_game: "> NYTT SPEL", load_game: "> LADDA SPEL", settings_btn: "> INSTÄLLNINGAR", understand_game: "> FÖRSTÅ SPELET",
                 setup_title: "Subjektkonfiguration", subject_name: "SUBJEKTBETECKNING", enter_name_placeholder: "Ange ditt namn",
-                psych_profile: "PSYKOLOGISK PROFIL (ANGE ID)", view_list: "VISA LISTA", known_phobia: "KÄND FOBI (MANUELL INMATNING)", 
+                psych_profile: "PSYKOLOGISK PROFIL (ANGE ID)", view_list: "VISA LISTA", known_phobia: "KÄND FOBI", 
                 select_difficulty: "VÄLJ SVÅRIGHETSGRAD:", beginner: "NYBÖRJARE", easy: "LÄTT", normal: "NORMAL", hard: "SVÅR", nightmare: "MARDRÖM",
                 go_back_btn: "GÅ TILLBAKA", begin: "BÖRJA", begin_sequence: "PÅBÖRJA SEKVENS", execute: "UTFÖR",
                 stats_title: "STATISTIK", health: "HÄLSA", sanity: "FÖRNUFT", stamina: "UTHÅLLIGHET", awareness: "MEDVETENHET", fear: "RÄDSLA", stress: "STRESS", tone: "TON", turn: "TUR", level: "NIVÅ", xp: "XP",
-                inventory_title: "INVENTARIUM", map_title: "KARTA & NAVIGERING", objectives_title: "MÅL", journal_title: "JOURNAL", achievements_title: "PRESTATIONER", settings_title: "INSTÄLLNINGAR", database_title: "PERSONALDATABAS"
+                inventory_title: "INVENTARIUM", map_title: "KARTA & NAVIGERING", objectives_title: "MÅL", journal_title: "JOURNAL", achievements_title: "PRESTATIONER", settings_title: "INSTÄLLNINGAR", database_title: "PERSONALDATABAS",
+                
+                // Phobia Descriptions (Swedish)
+                phobia_desc_darkness: "Effekt: Förnuftet sjunker snabbare i mörka utrymmen.",
+                phobia_desc_blood: "Effekt: Fysisk skada orsakar massiva stressnivåer.",
+                phobia_desc_isolation: "Effekt: Långa perioder ensam ökar snabbt rädslan.",
+                phobia_desc_machinery: "Effekt: Att interagera med teknologi skadar förnuftet.",
+                phobia_desc_silence: "Effekt: Tysta rum försämrar långsamt din medvetenhet.",
+                phobia_desc_random: "Effekt: Okänd. Systemet tilldelar vid inträde."
             }
         };
 
@@ -489,6 +513,13 @@
                 document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.getAttribute('data-i18n'); if (key) el.textContent = this.t(key); });
                 document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const key = el.getAttribute('data-i18n-placeholder'); if (key) el.placeholder = this.t(key); });
                 document.querySelectorAll('.lang-btn').forEach(btn => { const isActive = btn.dataset.lang === Game.lang; btn.classList.toggle('text-green-400', isActive); btn.classList.toggle('font-bold', isActive); btn.classList.toggle('text-gray-500', !isActive); });
+                
+                // Refresh phobia description based on new language
+                const phobiaSelect = document.getElementById('input-phobia');
+                if (phobiaSelect) {
+                    const descEl = document.getElementById('phobia-desc');
+                    if (descEl) descEl.textContent = this.t(`phobia_desc_${phobiaSelect.value}`);
+                }
             },
             notify(msg, type = 'info') {
                 const colors = { info: 'border-cyan-500 text-cyan-400', success: 'border-green-500 text-green-400', error: 'border-red-500 text-red-500', warning: 'border-yellow-500 text-yellow-500' };
@@ -541,7 +572,6 @@
                 
                 document.getElementById('ui-progress').textContent = `${Game.visitedRooms.size}/${Object.keys(getStoryNodes('en')).length} Rooms`;
 
-                // Tone evaluator based on fear/stress
                 let tone = "Neutral";
                 if(Game.player.fear > 50) tone = "Sinister";
                 if(Game.player.stress > 80) tone = "Malicious";
@@ -674,6 +704,20 @@
             init() {
                 console.log("SYNAPSE ENGINE: Booting...");
                 
+                // Setup Dynamic Phobia Descriptions
+                const phobiaSelect = document.getElementById('input-phobia');
+                const phobiaDesc = document.getElementById('phobia-desc');
+                
+                if (phobiaSelect && phobiaDesc) {
+                    // Initialize with default
+                    phobiaDesc.textContent = UI.t(`phobia_desc_${phobiaSelect.value}`);
+                    
+                    // Update on change
+                    phobiaSelect.addEventListener('change', (e) => {
+                        phobiaDesc.textContent = UI.t(`phobia_desc_${e.target.value}`);
+                    });
+                }
+                
                 // Translations & Setup
                 document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', e => { Game.lang = e.target.dataset.lang; UI.applyTranslations(); }));
                 document.getElementById('btn-new-game').addEventListener('click', () => UI.navigate('setup'));
@@ -731,10 +775,17 @@
             },
 
             startGame() {
-                const nameIn = document.getElementById('input-player-name').value.trim(), bsIn = document.getElementById('input-backstory').value.trim().toLowerCase(), phIn = document.getElementById('input-phobia').value.trim().toLowerCase();
+                const nameIn = document.getElementById('input-player-name').value.trim(), bsIn = document.getElementById('input-backstory').value.trim().toLowerCase();
+                
+                let phIn = document.getElementById('input-phobia').value;
+                if (phIn === 'random') {
+                    const availablePhobias = ['darkness', 'blood', 'isolation', 'machinery', 'silence'];
+                    phIn = availablePhobias[Math.floor(Math.random() * availablePhobias.length)];
+                }
+                
                 Game.player.name = nameIn || `Subject #0${Math.floor(Math.random()*999)}`;
                 if (bsIn && BACKSTORIES[bsIn]) Game.player.backstory = bsIn; else { Game.player.backstory = Object.keys(BACKSTORIES)[0]; if (bsIn) UI.notify(`ID '${bsIn}' invalid. Defaulting.`, 'warning'); }
-                Game.player.phobia = phIn || 'darkness';
+                Game.player.phobia = phIn;
                 
                 const diffMap = { 'Beginner': 150, 'Easy': 120, 'Normal': 100, 'Hard': 80, 'Nightmare': 50 };
                 const baseStat = diffMap[Game.player.difficulty] || 100;
